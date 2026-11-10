@@ -1,5 +1,13 @@
 # 阶段2读取器与模型编码
 
+## 2026-11-06 · 人类骚扰条件审核包
+
+`python -X utf8 -m learning.harassment_review --review docs/evidence/happy-harassment-user-review-20261106.json --pressure docs/evidence/happy-pressure-20261104.json --out 新文件.json` 生成只读审核包。输出必须为新文件；`--root`可指定本机录像原件所在项目根目录。
+
+工具核对录像SHA/玩家槽/文件名与用户优先级，按原摘要索引保留窗口内带类型线索的订单（含重复），每项绑定两份输入哈希与JSON路径。四类条件为安全观察、抢怪、残血击杀、压大法师；可行性与安全判断列为所需证据，不发明数值阈值。人工战果、原始线索和未知状态分开，未按相近时间或类型线索自动关联战术，输出永远是diagnostic_only且训练标签0。
+
+本机结果见[evidence/happy-harassment-packet-20261106.json](evidence/happy-harassment-packet-20261106.json)：B审核窗口0条、C窗口1条带类型线索的候选订单，不能覆盖完整骚扰过程。未知目标数量只对应原2:00–8:00提取窗口，不能推算审核窗口内数量；无候选不等于没有骚扰。原件在摘要指定路径缺失；教师20261104-164214及20261103-173458/173848目录亦未在本机找到。下一步恢复匹配哈希的原件与教师轨迹，补逐事件P1状态/订单对齐；现有人工语义审核无需重做。
+
 ## 教师v2的选择与并行执行
 
 新记录按tick保存selection快照，主力请求用selection_id引用；execution_action保存发令时实际战术。pre_selection、support、scout、skills、items、shopping、skeleton_scout与army分开；独立任务selection_id为null，不能据此判断漏发或失败。同tick允许多单位多命令多批次，按原batch/index保序。子任务范围是调用位置，不是每条命令完整意图。

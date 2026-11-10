@@ -1,0 +1,289 @@
+{
+  "schema": "dayuan-harassment-review-packet-v1",
+  "sources": {
+    "review_sha256": "ad2ef20e8d8c075deacc9091a5c1e10be2e014589e8ef30b74d2daf74408a2b8",
+    "pressure_sha256": "03852fe465bba075b51965b9e0585584a983c9260210904f12021b93c1934859"
+  },
+  "scope": "本次LR对人族前期骚扰示范",
+  "dataset_use": "diagnostic_only",
+  "positive_demonstrations_approved": false,
+  "training_labels": 0,
+  "games": {
+    "B": {
+      "replay": {
+        "file": "Happy__vs_LookAround_(2)LastRefuge-1.3_126.w3g",
+        "local_path": "artifacts/replay-intake-20261103/user-happy-lr-second.w3g",
+        "sha256": "ec9657fc1f8b1fc5e165daba8cc7233a834c65d71b04a6a2f018188c4e2b9149",
+        "player_id": 3,
+        "opponent": "LookAround",
+        "map": "Maps\\Download\\(2)LastRefuge-1.3.w3x"
+      },
+      "raw_replay": {
+        "path": "artifacts/replay-intake-20261103/user-happy-lr-second.w3g",
+        "expected_sha256": "ec9657fc1f8b1fc5e165daba8cc7233a834c65d71b04a6a2f018188c4e2b9149",
+        "actual_sha256": null,
+        "status": "missing"
+      },
+      "review_anchor_ms": [
+        151100,
+        200700
+      ],
+      "user_report": "一开始选择的目标是大法师，因为没有其他可以快速击杀的目标，优先压大法师血线。然后撤走，找机会围杀了一个水元素，侍僧看到对方部队准备练级分矿后，dk带着骷髅赶去骚扰，骚扰过程中优先抢怪，找机会击杀残血农民和水元素",
+      "reported_sequence": [
+        "无其他可快速击杀目标，先压大法师血线",
+        "撤走后找机会围杀一个水元素（用户报告的实际战果）",
+        "侍僧发现对方部队准备练分矿，DK带骷髅前往骚扰",
+        "骚扰期间优先抢怪，寻找击杀残血农民和水元素的机会"
+      ],
+      "event_alignment": "not_established",
+      "criteria": [
+        {
+          "id": "observe",
+          "condition": "敌方未开练",
+          "desired": "保持安全距离观察敌方动向",
+          "evidence": [
+            "己方当前可见的敌军位置及动向",
+            "己方位置与威胁距离",
+            "敌方未开练的可见证据"
+          ],
+          "assessment": "unknown",
+          "missing_evidence": [
+            "己方当前可见的敌军位置及动向",
+            "己方位置与威胁距离",
+            "敌方未开练的可见证据"
+          ]
+        },
+        {
+          "id": "steal",
+          "condition": "敌方已开练且存在可抢怪机会",
+          "rank": 1,
+          "desired": "优先抢怪",
+          "evidence": [
+            "敌方正在攻击野怪的可见证据",
+            "野怪血量与己方可用攻击/技能",
+            "距离、法力、冷却及安全条件"
+          ],
+          "assessment": "unknown",
+          "missing_evidence": [
+            "敌方正在攻击野怪的可见证据",
+            "野怪血量与己方可用攻击/技能",
+            "距离、法力、冷却及安全条件"
+          ]
+        },
+        {
+          "id": "finish",
+          "condition": "无可行抢怪机会且存在可击杀残血敌军",
+          "rank": 2,
+          "desired": "击杀残血敌方单位",
+          "evidence": [
+            "更高优先级机会不可行的证据",
+            "目标可见血量、身份与可达性",
+            "己方可用伤害及安全条件"
+          ],
+          "assessment": "unknown",
+          "missing_evidence": [
+            "更高优先级机会不可行的证据",
+            "目标可见血量、身份与可达性",
+            "己方可用伤害及安全条件"
+          ]
+        },
+        {
+          "id": "pressure",
+          "condition": "无可行抢怪或残血击杀机会",
+          "rank": 3,
+          "desired": "压大法师血线",
+          "evidence": [
+            "敌方已开练的可见证据",
+            "更高优先级机会不可行的证据",
+            "大法师可见状态与安全接近条件"
+          ],
+          "assessment": "unknown",
+          "missing_evidence": [
+            "敌方已开练的可见证据",
+            "更高优先级机会不可行的证据",
+            "大法师可见状态与安全接近条件"
+          ]
+        }
+      ],
+      "typed_order_candidates": [],
+      "coverage": {
+        "anchor_typed_candidates": 0,
+        "extraction_window_ms": [
+          120000,
+          480000
+        ],
+        "extraction_unknown_target_orders": 109,
+        "extraction_other_typed_target_orders": 20,
+        "gaps": [],
+        "omitted": {
+          "production": 0,
+          "targets": 0,
+          "hints": 0,
+          "gaps": 0
+        },
+        "undecoded_blocks": 0
+      },
+      "limitations": [
+        "目标类型线索不等于发令时可见状态、实际攻击或战果",
+        "未知目标订单只有整个提取窗口的统计，不能推算审核窗口内数量",
+        "人工叙述未逐事件定时，候选订单不与叙述强行关联",
+        "开练、安全距离、残血与抢怪机会尚无数值标注"
+      ]
+    },
+    "C": {
+      "replay": {
+        "file": "u2.chaemiko_vs_Happy__w3arena__lastrefuge__v3_126.w3g",
+        "local_path": "artifacts/replay-intake-20261103/user-happy-lr-third.w3g",
+        "sha256": "e08690855f03fdf4d3a961ff6400f74ae755996c3c7ca1a7873ad89f7dea4a92",
+        "player_id": 3,
+        "opponent": "u2.chaemiko",
+        "map": "Maps\\w3arena\\w3arena__lastrefuge__v3.w3x"
+      },
+      "raw_replay": {
+        "path": "artifacts/replay-intake-20261103/user-happy-lr-third.w3g",
+        "expected_sha256": "e08690855f03fdf4d3a961ff6400f74ae755996c3c7ca1a7873ad89f7dea4a92",
+        "actual_sha256": null,
+        "status": "missing"
+      },
+      "review_anchor_ms": [
+        158220,
+        207720
+      ],
+      "user_report": "同样看到首先是驱赶大法师，随后后撤。随后保持距离，观察对方何时练分矿。对方开练后，优先抢怪和摸大法师血线。",
+      "reported_sequence": [
+        "先驱赶大法师，随后后撤",
+        "保持距离观察对方何时练分矿",
+        "对方开练后优先抢怪，并寻找压大法师血线的机会"
+      ],
+      "event_alignment": "not_established",
+      "criteria": [
+        {
+          "id": "observe",
+          "condition": "敌方未开练",
+          "desired": "保持安全距离观察敌方动向",
+          "evidence": [
+            "己方当前可见的敌军位置及动向",
+            "己方位置与威胁距离",
+            "敌方未开练的可见证据"
+          ],
+          "assessment": "unknown",
+          "missing_evidence": [
+            "己方当前可见的敌军位置及动向",
+            "己方位置与威胁距离",
+            "敌方未开练的可见证据"
+          ]
+        },
+        {
+          "id": "steal",
+          "condition": "敌方已开练且存在可抢怪机会",
+          "rank": 1,
+          "desired": "优先抢怪",
+          "evidence": [
+            "敌方正在攻击野怪的可见证据",
+            "野怪血量与己方可用攻击/技能",
+            "距离、法力、冷却及安全条件"
+          ],
+          "assessment": "unknown",
+          "missing_evidence": [
+            "敌方正在攻击野怪的可见证据",
+            "野怪血量与己方可用攻击/技能",
+            "距离、法力、冷却及安全条件"
+          ]
+        },
+        {
+          "id": "finish",
+          "condition": "无可行抢怪机会且存在可击杀残血敌军",
+          "rank": 2,
+          "desired": "击杀残血敌方单位",
+          "evidence": [
+            "更高优先级机会不可行的证据",
+            "目标可见血量、身份与可达性",
+            "己方可用伤害及安全条件"
+          ],
+          "assessment": "unknown",
+          "missing_evidence": [
+            "更高优先级机会不可行的证据",
+            "目标可见血量、身份与可达性",
+            "己方可用伤害及安全条件"
+          ]
+        },
+        {
+          "id": "pressure",
+          "condition": "无可行抢怪或残血击杀机会",
+          "rank": 3,
+          "desired": "压大法师血线",
+          "evidence": [
+            "敌方已开练的可见证据",
+            "更高优先级机会不可行的证据",
+            "大法师可见状态与安全接近条件"
+          ],
+          "assessment": "unknown",
+          "missing_evidence": [
+            "敌方已开练的可见证据",
+            "更高优先级机会不可行的证据",
+            "大法师可见状态与安全接近条件"
+          ]
+        }
+      ],
+      "typed_order_candidates": [
+        {
+          "id": "d2d43679f4ee96bacc5536b4e9210de3dee8dfda59cb99b7f509787bb7446a1c",
+          "source_pointer": "/games/C/pressure/typed_target_orders/0",
+          "order": {
+            "timeslot_ms": 158220,
+            "block": 1570,
+            "payload_offset": 134526,
+            "payload_bytes": 31,
+            "decoded_index": 0,
+            "action_id": 18,
+            "order": 851971,
+            "flags": 0,
+            "point": [
+              2257.41015625,
+              3718.2783203125
+            ],
+            "replay_object_id": "daa3e0b3f585bd6fc002f3254983f84878780d35618a5ba0419a7b5006a55d8e",
+            "prior_type_hint": {
+              "timeslot_ms": 154740,
+              "block": 1540,
+              "payload_offset": 131796,
+              "payload_bytes": 14,
+              "decoded_index": 1,
+              "type": "Hamg",
+              "replay_object_id": "daa3e0b3f585bd6fc002f3254983f84878780d35618a5ba0419a7b5006a55d8e"
+            },
+            "hint_age_ms": 3480,
+            "issue_actor_confirmed": false
+          },
+          "criterion": null,
+          "player_visible_state": null,
+          "actual_effect": null,
+          "eligibility": "needs_state_alignment"
+        }
+      ],
+      "coverage": {
+        "anchor_typed_candidates": 1,
+        "extraction_window_ms": [
+          120000,
+          480000
+        ],
+        "extraction_unknown_target_orders": 83,
+        "extraction_other_typed_target_orders": 18,
+        "gaps": [],
+        "omitted": {
+          "production": 0,
+          "targets": 0,
+          "hints": 0,
+          "gaps": 0
+        },
+        "undecoded_blocks": 0
+      },
+      "limitations": [
+        "目标类型线索不等于发令时可见状态、实际攻击或战果",
+        "未知目标订单只有整个提取窗口的统计，不能推算审核窗口内数量",
+        "人工叙述未逐事件定时，候选订单不与叙述强行关联",
+        "开练、安全距离、残血与抢怪机会尚无数值标注"
+      ]
+    }
+  }
+}

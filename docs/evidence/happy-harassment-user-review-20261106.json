@@ -1,0 +1,58 @@
+{
+  "schema": "dayuan-human-harassment-user-review-v1",
+  "date": "2026-11-06",
+  "source": "explicit_user_review_in_project_chat",
+  "scope": "Happy LR versus Human early harassment; user tactical assessment",
+  "previous_review": "happy-user-review-20261104.json",
+  "replays": {
+    "B": {
+      "file": "Happy__vs_LookAround_(2)LastRefuge-1.3_126.w3g",
+      "sha256": "ec9657fc1f8b1fc5e165daba8cc7233a834c65d71b04a6a2f018188c4e2b9149",
+      "player_id": 3,
+      "requested_review_window_ms": [151100, 200700],
+      "user_assessment": "一开始选择的目标是大法师，因为没有其他可以快速击杀的目标，优先压大法师血线。然后撤走，找机会围杀了一个水元素，侍僧看到对方部队准备练级分矿后，dk带着骷髅赶去骚扰，骚扰过程中优先抢怪，找机会击杀残血农民和水元素",
+      "reported_sequence": [
+        "无其他可快速击杀目标，先压大法师血线",
+        "撤走后找机会围杀一个水元素（用户报告的实际战果）",
+        "侍僧发现对方部队准备练分矿，DK带骷髅前往骚扰",
+        "骚扰期间优先抢怪，寻找击杀残血农民和水元素的机会"
+      ]
+    },
+    "C": {
+      "file": "u2.chaemiko_vs_Happy__w3arena__lastrefuge__v3_126.w3g",
+      "sha256": "e08690855f03fdf4d3a961ff6400f74ae755996c3c7ca1a7873ad89f7dea4a92",
+      "player_id": 3,
+      "requested_review_window_ms": [158220, 207720],
+      "user_assessment": "同样看到首先是驱赶大法师，随后后撤。随后保持距离，观察对方何时练分矿。对方开练后，优先抢怪和摸大法师血线。",
+      "reported_sequence": [
+        "先驱赶大法师，随后后撤",
+        "保持距离观察对方何时练分矿",
+        "对方开练后优先抢怪，并寻找压大法师血线的机会"
+      ]
+    }
+  },
+  "policy": {
+    "user_assessment": "我认为的优先级是对方开始练级后优先抢怪>击杀残血敌方单位>摸大法师血线，对方没开练则保持安全距离观察敌方动向",
+    "enemy_creeping": ["抢怪", "击杀残血敌方单位", "压大法师血线"],
+    "enemy_not_creeping": "保持安全距离观察敌方动向",
+    "scope": "本次LR对人族前期骚扰示范",
+    "visibility_requirement": "以己方当前可见信息判断；默认人族开矿的策略先验不等于已侦察到开矿",
+    "interpretation": "用户规定的未开练安全观察原则作为后续目标行为；录像开头驱赶大法师及B局围杀水元素保留为观察记录，不自动外推成必须追击的例外"
+  },
+  "evidence_limits": {
+    "hash_source": "copied_from_previous_review_not_rehashed_this_turn",
+    "event_times_ms": null,
+    "window_note": "窗口为此前请求复核的锚点；用户叙述没有逐事件时刻，不认定所有后续动作均发生在窗口内",
+    "player_state_reconstructed": false,
+    "engine_effects_independently_verified": false,
+    "creep_steal_or_peasant_kill_confirmed": false,
+    "note": "用户报告B局围杀一个水元素；抢怪和击杀残血农民/水元素的机会或优先级，不等于已确认每次成功"
+  },
+  "status": {
+    "tactical_semantics_reviewed": true,
+    "model_labels_generated": false,
+    "runtime_policy_changed": false,
+    "model_trained": false
+  },
+  "next_step": "将已审核条件整理为示范筛选/评估条目，核对可用P1观察与订单覆盖，再对齐可训练样本；缺失状态保留未知，不再等待本轮已收到的战术反馈"
+}
